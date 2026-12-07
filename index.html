@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Шансон для души — Альбом</title>
+<title>Шансон для души</title>
 <style>
   :root{
-    --bg:#140a0c; /* Глубокий винный (почти черный) */
-    --bg2:#2a1216; /* Темно-бордовый */
-    --card:#36181d; /* Карточки цвета коньяка */
-    --accent:#d4a373; /* Золотистый */
-    --accent2:#b5835a;
-    --text:#f5e6d3; /* Светло-кремовый */
-    --muted:#a68a7b;
-    --glow:rgba(212,163,115,.25);
+    --bg:#1a110d; 
+    --bg2:#2b1c16; 
+    --card:#38251e;
+    --accent:#d49a5c; 
+    --accent2:#a66e3a;
+    --text:#f7ead8; 
+    --muted:#bca38e;
+    --glow:rgba(212,154,92,.3);
   }
   
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth;}
   *{box-sizing:border-box;margin:0;padding:0}
   
   body{
@@ -29,16 +29,16 @@
   }
 
   .album { text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px; width:100%; max-width:600px; }
-  .album__cover { width:min(280px,72vw); aspect-ratio:1/1; border-radius:12px; object-fit:cover; box-shadow:0 20px 60px rgba(0,0,0,0.7); border:2px solid rgba(212,163,115,.3); pointer-events: none; }
+  .album__cover { width:min(280px,72vw); aspect-ratio:1/1; border-radius:12px; object-fit:cover; box-shadow:0 20px 60px rgba(0,0,0,0.7); border:2px solid rgba(212,154,92,.3); pointer-events: none; }
   .album__title { font-size:clamp(28px,6vw,46px); font-weight:800; letter-spacing:-.02em; color: #fff; text-shadow: 0 4px 15px rgba(0,0,0,0.5); line-height: 1.1; }
   .album__sub { color:var(--accent); font-size:15px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
 
-  .carousel { width:100%; max-width:960px; display:flex; gap:20px; overflow-x:auto; padding:10px 8px 20px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--accent) transparent; }
+  .carousel { width:100%; max-width:960px; display:flex; gap:20px; overflow-x:auto; padding:10px 8px 20px; scrollbar-width:thin; scrollbar-color:var(--accent) transparent; }
   .carousel::-webkit-scrollbar { height:6px; }
   .carousel::-webkit-scrollbar-thumb { background:var(--accent); border-radius:4px; }
   
-  .track { flex:0 0 auto; width:190px; scroll-snap-align:center; background:var(--card); border-radius:12px; padding:12px; cursor:pointer; transition:transform .2s, box-shadow .2s; border:1px solid rgba(212,163,115,.1); text-align:center; display: flex; flex-direction: column; box-shadow: 0 4px 15px rgba(0,0,0,0.3);}
-  .track:hover { transform:translateY(-5px); box-shadow: 0 10px 25px var(--glow); border-color: rgba(212,163,115,.4); }
+  .track { flex:0 0 auto; width:190px; background:var(--card); border-radius:12px; padding:12px; cursor:pointer; transition:transform .2s, box-shadow .2s; border:1px solid rgba(212,154,92,.1); text-align:center; display: flex; flex-direction: column; box-shadow: 0 4px 15px rgba(0,0,0,0.3);}
+  .track:hover { transform:translateY(-5px); box-shadow: 0 10px 25px var(--glow); border-color: rgba(212,154,92,.4); }
   .track.active { border:2px solid var(--accent); box-shadow:0 10px 25px var(--glow); }
   
   .track__cover { width:100%; aspect-ratio:1/1; border-radius:8px; object-fit:cover; display:block; margin-bottom:12px; background:var(--bg2); pointer-events: none; flex-shrink: 0;}
@@ -47,60 +47,21 @@
   .track__name { font-size:14px; font-weight:700; margin-bottom:6px; line-height: 1.2; color: #fff;}
   .track__desc { font-size:12px; color:var(--muted); line-height: 1.3; flex-grow: 1; }
 
-  .player { width:100%; max-width:600px; background:var(--card); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:16px; box-shadow:0 15px 50px rgba(0,0,0,.6); border:1px solid rgba(212,163,115,.15); position: sticky; bottom: 10px; z-index: 10;}
+  .player { width:100%; max-width:600px; background:var(--card); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:16px; box-shadow:0 15px 50px rgba(0,0,0,.6); border:1px solid rgba(212,154,92,.15); position: sticky; bottom: 10px; z-index: 10;}
   .player__now { display:flex; align-items:center; gap:16px; }
-  .player__cover { width:70px; height:70px; border-radius:8px; object-fit:cover; background:var(--bg2); border:1px solid rgba(212,163,115,.3); pointer-events: none; }
+  .player__cover { width:70px; height:70px; border-radius:8px; object-fit:cover; background:var(--bg2); border:1px solid rgba(212,154,92,.3); pointer-events: none; }
   .player__info { overflow:hidden; flex:1; }
   .player__title { font-weight:700; font-size:16px; line-height:1.25; margin-bottom:2px; color: #fff;}
   .player__artist { color:var(--muted); font-size:13px; }
   .player audio { width:100%; outline: none; }
   
   .player__nav { display:flex; justify-content:center; gap:16px; }
-  .player__nav button { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; color:#140a0c; padding:12px 24px; border-radius:8px; font-weight:800; font-size:14px; cursor:pointer; transition:filter 0.3s; box-shadow: 0 4px 15px var(--glow);}
+  .player__nav button { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; color:#1a110d; padding:12px 24px; border-radius:8px; font-weight:800; font-size:14px; cursor:pointer; transition:filter 0.3s; box-shadow: 0 4px 15px var(--glow);}
   .player__nav button:hover { filter:brightness(1.1); }
 </style>
 </head>
 <body>
-<!-- Кнопка возврата на главную -->
-<a href="https://warmlight-music.github.io/my-music/" class="back-to-main">
-    ← Вернуться  
-</a>
 
-<style>
-    .back-to-main {
-        position: fixed;
-        top: 20px; /* Опустили кнопку вниз, чтобы не мешать переключателю языка */
-        left: 20px;
-        background-color: #1a1512; /* Темный фон, как на скриншоте */
-        color: #d4af37;
-        padding: 10px 20px;
-        border-radius: 30px;
-        text-decoration: none;
-        font-family: 'Georgia', serif;
-        font-size: 14px;
-        border: 1px solid #4a3b2f;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        transition: all 0.3s ease;
-        z-index: 9999;
-    }
-
-    .back-to-main:hover {
-        background-color: #d4af37;
-        color: #1a1512;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
-    }
-    
-    /* Для мобильных телефонов можно сделать ее чуть меньше */
-    @media (max-width: 768px) {
-        .back-to-main {
-            top: 20px; /* На телефоне шапка может быть чуть меньше */
-            left: 10px;
-            padding: 8px 15px;
-            font-size: 12px;
-        }
-    }
-</style>
   <section class="album">
     <img class="album__cover" id="albumCover" src="cover.jpg" alt="Обложка альбома">
     <h1 class="album__title">Шансон для души</h1>
@@ -138,7 +99,9 @@
       { id: 7, name: "Быть, а не слыть", desc: "О настоящих ценностях и отказе от масок." },
       { id: 8, name: "Наука объятий", desc: "О важности тактильности и 30 секундах тепла." },
       { id: 9, name: "Зачем терять?", desc: "О том, что лучше договориться, чем ломать мосты." },
-      { id: 10, name: "Садовник будущего", desc: "Философская притча о том, что мы пожинаем то, что посеяли." }
+      { id: 10, name: "Садовник будущего", desc: "Философская притча о том, что мы пожинаем то, что посеяли." },
+      { id: 11, name: "Узелки на память", desc: "О том, как воспоминания связывают нас." },
+      { id: 12, name: "Уходя – уходи", desc: "О умении отпускать прошлое." }
     ]
   };
 
@@ -152,7 +115,7 @@
   const pad = (n) => String(n).padStart(2,'0');
   
   const coverPath = (id) => `covers/${pad(id)}.jpg`;
-  const songPath  = (id) => `${pad(id)}.mp3`;
+  const songPath  = (id) => `ru${pad(id)}.mp3`;
 
   function renderCarousel(){
     carousel.innerHTML = '';
